@@ -1,0 +1,13 @@
+.vscode/**
+.vscode-test/**
+.superpowers/**
+docs/**
+src/**
+test/**
+*.mjs
+vitest.config.ts
+tsconfig.json
+provider-env.jsonc
+node_modules/.bin/**
+node_modules/.cache/**
+dist/**/*.map

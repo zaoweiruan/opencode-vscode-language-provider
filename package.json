@@ -1,0 +1,95 @@
+{
+  "name": "opencode-vscode-language-provider",
+  "displayName": "OpenCode Language Models",
+  "description": "OpenCode language models for the VS Code Model Picker.",
+  "version": "0.1.0",
+  "publisher": "local-dev",
+  "private": true,
+  "engines": {
+    "vscode": "^1.151.1"
+  },
+  "main": "./dist/extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "languageModelChatProviders": [
+      {
+        "vendor": "freemodel-dev",
+        "displayName": "freemodel-dev"
+      },
+      {
+        "vendor": "orcarouter_another",
+        "displayName": "orcarouter_another"
+      },
+      {
+        "vendor": "100milionseek",
+        "displayName": "100milionseek"
+      },
+      {
+        "vendor": "amd-cn-radeon",
+        "displayName": "amd-cn-radeon"
+      },
+      {
+        "vendor": "SenseNova",
+        "displayName": "SenseNova"
+      },
+      {
+        "vendor": "nvidia_mirror",
+        "displayName": "nvidia_mirror"
+      },
+      {
+        "vendor": "tokenrouter",
+        "displayName": "tokenrouter"
+      },
+      {
+        "vendor": "openai-compatible",
+        "displayName": "openai-compatible"
+      },
+      {
+        "vendor": "agnes",
+        "displayName": "agnes"
+      },
+      {
+        "vendor": "ant-ling",
+        "displayName": "ant-ling"
+      }
+    ],
+    "configuration": {
+      "title": "OpenCode Language Provider",
+      "properties": {
+        "opencodeLanguageProvider.configPath": {
+          "type": "string",
+          "default": "",
+          "scope": "machine",
+          "description": "Path to the OpenCode JSONC configuration. Empty uses %USERPROFILE%\\.config\\opencode\\opencode.jsonc."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc --noEmit && node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "test:unit": "vitest run",
+    "test:extension": "node test/extension/runTests.js",
+    "test": "npm run test:unit && npm run test:extension",
+    "package": "vsce package --out dist/opencode-vscode-language-provider-0.1.0.vsix"
+  },
+  "dependencies": {
+    "jsonc-parser": "^3.3.1"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "1.146.0",
+    "@vscode/test-electron": "^4.0.0",
+    "@vscode/vsce": "^4.1.1",
+    "esbuild": "^0.28.2",
+    "mocha": "^11.7.2",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
